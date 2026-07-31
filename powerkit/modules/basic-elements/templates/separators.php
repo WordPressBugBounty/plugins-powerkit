@@ -61,10 +61,20 @@ add_action( 'init', function () {
  */
 function powerkit_basic_shortcodes_separator( $output, $atts, $content ) {
 
+	// Allowed CSS border-style keywords. The list is wider than the options the
+	// radio field offers, so a hand-written style="groove" keeps working. Any
+	// other value drops the declaration, which is how a browser already treats
+	// an invalid one.
+	$allowed_styles = array( 'none', 'hidden', 'dotted', 'dashed', 'solid', 'double', 'groove', 'ridge', 'inset', 'outset' );
+
 	if ( 'blank' === $atts['style'] ) {
 		$inl_css = sprintf( 'style="height: %dpx;"', absint( $atts['height'] ) );
 	} else {
-		$inl_css = sprintf( 'style="border-bottom-width: %dpx; border-bottom-style: %s;"', absint( $atts['height'] ), $atts['style'] );
+		$border_style = in_array( $atts['style'], $allowed_styles, true )
+			? sprintf( ' border-bottom-style: %s;', $atts['style'] )
+			: '';
+
+		$inl_css = sprintf( 'style="border-bottom-width: %dpx;%s"', absint( $atts['height'] ), $border_style );
 	}
 
 	$output = sprintf(

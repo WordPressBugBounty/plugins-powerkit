@@ -20,10 +20,26 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function powerkit_alert_warning( $message ) {
 	if ( current_user_can( 'editor' ) || current_user_can( 'administrator' ) ) {
+		// Messages are built in-plugin and carry only a settings link, but some of
+		// them embed an error string returned by a remote API. Allow exactly the
+		// markup the plugin's own messages use and drop everything else.
+		$allowed_html = array(
+			'object' => array(),
+			'a'      => array(
+				'href'   => true,
+				'target' => true,
+				'rel'    => true,
+				'title'  => true,
+			),
+			'br'     => array(),
+			'em'     => array(),
+			'strong' => array(),
+			'code'   => array(),
+		);
 		?>
 		<p class="pk-alert pk-alert-warning" role="alert">
 			<object>
-				<?php call_user_func( 'printf', '%s', $message ); ?>
+				<?php echo wp_kses( $message, $allowed_html ); ?>
 			</object>
 
 			<?php esc_html_e( ' Don’t worry, this error is visible to site admins only, and your site visitors won’t see it.', 'powerkit' ); ?>

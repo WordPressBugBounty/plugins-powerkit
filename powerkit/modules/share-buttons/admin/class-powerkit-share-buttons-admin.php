@@ -162,7 +162,8 @@ class Powerkit_Share_Buttons_Admin extends Powerkit_Module_Admin {
 								<?php
 								$locations = array_values( $locations );
 
-								$tab = sanitize_title( isset( $_GET['tab'] ) ? $_GET['tab'] : $locations[0]['location'] ); // Input var ok; sanitization ok.
+								// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only tab switch, changes nothing.
+								$tab = sanitize_title( isset( $_GET['tab'] ) ? wp_unslash( $_GET['tab'] ) : $locations[0]['location'] );
 								?>
 
 								<nav class="nav-tab-wrapper woo-nav-tab-wrapper">

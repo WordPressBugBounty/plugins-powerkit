@@ -93,10 +93,10 @@ add_action( 'init', function () {
 function powerkit_basic_shortcodes_progressbar( $output, $atts, $content ) {
 
 	// Value.
-	$atts['value'] = $atts['value'] > 100 ? 100 : $atts['value'];
+	$atts['value'] = ( is_numeric( $atts['value'] ) && $atts['value'] > 100 ) ? 100 : $atts['value'];
 
 	// Display value.
-	$display_value = ( 'true' === $atts['display_value'] ) ? $atts['value'] . '%' : '';
+	$display_value = ( 'true' === $atts['display_value'] ) ? esc_html( $atts['value'] ) . '%' : '';
 
 	// Striped and animated.
 	$class  = 'pk-progress-bar';
@@ -104,15 +104,22 @@ function powerkit_basic_shortcodes_progressbar( $output, $atts, $content ) {
 	$class .= ( 'true' === $atts['animated'] ) ? ' pk-progress-bar-animated' : '';
 
 	// Color.
-	$class .= sprintf( ' pk-bg-%s', $atts['color'] );
+	$class .= ' pk-bg-' . sanitize_html_class( $atts['color'] );
+
+	// Dimensions. Both are cast to a number so they can never break out of the
+	// style attribute. A non-numeric value drops the declaration, which is how
+	// a browser already treats an invalid one.
+	$height_css = is_numeric( $atts['height'] ) ? sprintf( 'height: %spx;', (float) $atts['height'] ) : '';
+	$width_css  = is_numeric( $atts['value'] ) ? sprintf( 'width: %s%%;', (float) $atts['value'] ) : '';
 
 	$output = sprintf(
-		'<div class="pk-progress" style="height: %2$spx;">
-			<div class="%s" role="progressbar" style="width: %3$s%%;" aria-valuenow="%3$s" aria-valuemin="0" aria-valuemax="100">%4$s</div>
+		'<div class="pk-progress" style="%2$s">
+			<div class="%1$s" role="progressbar" style="%3$s" aria-valuenow="%4$s" aria-valuemin="0" aria-valuemax="100">%5$s</div>
 		</div>',
-		$class,
-		$atts['height'],
-		$atts['value'],
+		esc_attr( $class ),
+		esc_attr( $height_css ),
+		esc_attr( $width_css ),
+		esc_attr( $atts['value'] ),
 		$display_value
 	);
 

@@ -121,11 +121,17 @@ class Powerkit_Headers_Footers_Admin extends Powerkit_Module_Admin {
 
 		if ( isset( $_POST['save_settings'] ) ) { // Input var ok.
 
+			// sanitize_code() is the sanitiser here: it keeps the markup intact only
+			// for users who hold unfiltered_html and runs wp_kses_post() for everyone
+			// else. That is the whole point of this screen, so the raw value has to
+			// reach it unmodified.
 			if ( isset( $_POST['powerkit_insert_header_code'] ) ) { // Input var ok.
-				update_option( 'powerkit_insert_header_code', $this->sanitize_code( wp_unslash( $_POST['powerkit_insert_header_code'] ) ) ); // Input var ok.
+				// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitised by sanitize_code().
+				update_option( 'powerkit_insert_header_code', $this->sanitize_code( wp_unslash( $_POST['powerkit_insert_header_code'] ) ) );
 			}
 			if ( isset( $_POST['powerkit_insert_footer_code'] ) ) { // Input var ok.
-				update_option( 'powerkit_insert_footer_code', $this->sanitize_code( wp_unslash( $_POST['powerkit_insert_footer_code'] ) ) ); // Input var ok.
+				// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitised by sanitize_code().
+				update_option( 'powerkit_insert_footer_code', $this->sanitize_code( wp_unslash( $_POST['powerkit_insert_footer_code'] ) ) );
 			}
 			printf( '<div id="message" class="updated fade"><p><strong>%s</strong></p></div>', esc_html__( 'Settings saved.', 'powerkit' ) );
 		}

@@ -113,7 +113,7 @@ class Powerkit_Featured_Categories_Admin extends Powerkit_Module_Admin {
 		}
 
 		// if our nonce isn't there, or we can't verify it, bail.
-		if ( ! isset( $_POST['powerkit_category'] ) || ! wp_verify_nonce( $_POST['powerkit_category'], 'category_options' ) ) { // Input var ok; sanitization ok.
+		if ( ! isset( $_POST['powerkit_category'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['powerkit_category'] ) ), 'category_options' ) ) { // Input var ok; sanitization ok.
 			return;
 		}
 

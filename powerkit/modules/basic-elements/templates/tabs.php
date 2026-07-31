@@ -130,9 +130,9 @@ function powerkit_basic_shortcodes_tabs( $output, $atts, $content ) {
 
 	// Tabs Output.
 	$output  = '';
-	$output .= '<div class="pk-tabs pk-tabs-' . $atts['nav'] . '">';
+	$output .= '<div class="pk-tabs pk-tabs-' . sanitize_html_class( $atts['nav'] ) . '">';
 	$output .= '<div class="pk-tabs-container">';
-	$output .= '<div class="pk-tabs-navigation"><ul class="pk-nav pk-nav-' . $atts['type'] . '" role="tablist">' . $nav_items . '</ul></div>';
+	$output .= '<div class="pk-tabs-navigation"><ul class="pk-nav pk-nav-' . sanitize_html_class( $atts['type'] ) . '" role="tablist">' . $nav_items . '</ul></div>';
 	$output .= '<div class="pk-tabs-content"><div class="pk-tab-content">' . $pane_items . '</div></div>';
 	$output .= '</div>';
 	$output .= '</div>';

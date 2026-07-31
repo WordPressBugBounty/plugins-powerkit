@@ -363,7 +363,7 @@ class Admin_Powerkit_Manager {
 			return;
 		}
 
-		$action = sanitize_title( $_REQUEST['action'] ); // Input var ok; sanitization ok.
+		$action = sanitize_title( wp_unslash( $_REQUEST['action'] ) ); // Input var ok; sanitization ok.
 
 		// Bulk Actions.
 		if ( isset( $_REQUEST['checked'] ) && is_array( $_REQUEST['checked'] ) ) { // Input var ok; sanitization ok.

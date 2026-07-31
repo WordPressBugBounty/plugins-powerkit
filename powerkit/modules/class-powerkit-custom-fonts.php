@@ -302,7 +302,7 @@ if ( class_exists( 'Powerkit_Module' ) ) {
 
 			// Check custom action.
 			if ( isset( $_REQUEST['action'] ) ) { // Input var ok; sanitization ok.
-				$action = sanitize_title( $_REQUEST['action'] ); // Input var ok; sanitization ok.
+				$action = sanitize_title( wp_unslash( $_REQUEST['action'] ) ); // Input var ok; sanitization ok.
 
 				if ( isset( $_REQUEST['powerkit_custom_fonts_id'] ) && 'edit' === $action ) { // Input var ok.
 					$powerkit_custom_fonts_id = sanitize_key( wp_unslash( $_REQUEST['powerkit_custom_fonts_id'] ) ); // Input var ok.
@@ -626,7 +626,7 @@ if ( class_exists( 'Powerkit_Module' ) ) {
 
 			// Set new settings.
 			if ( isset( $_POST['powerkit_custom_fonts_name'] ) ) { // Input var ok.
-				$font_list[ $id ]['slug'] = sanitize_title( $_POST['powerkit_custom_fonts_name'] ); // Input var ok; sanitization ok.
+				$font_list[ $id ]['slug'] = sanitize_title( wp_unslash( $_POST['powerkit_custom_fonts_name'] ) ); // Input var ok; sanitization ok.
 			}
 			if ( isset( $_POST['powerkit_custom_fonts_name'] ) ) { // Input var ok.
 				$font_list[ $id ]['name'] = sanitize_text_field( wp_unslash( $_POST['powerkit_custom_fonts_name'] ) ); // Input var ok; sanitization ok.

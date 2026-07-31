@@ -3,7 +3,7 @@ Tags: share buttons, social links, slider, gallery, lazyload
 Requires at least: 4.0
 Tested up to: 7.0
 Requires PHP: 5.4
-Stable tag: 3.1.0
+Stable tag: 3.1.1
 Contributors: codesupplyco
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -82,6 +82,15 @@ Sure! Powerkit is developer-friendly. There're numerous hooks and filters, so ex
 4. Custom Fonts.
 
 == Changelog ==
+
+= 3.1.1 =
+* Security fix: patched Stored XSS in the Separator shortcode 'style' attribute (CVE-2026-15644). The value is now validated against the list of CSS border styles.
+* Security fix: patched Stored XSS in the Progress Bar shortcode 'height', 'value' and 'color' attributes. Dimensions are cast to numbers and the color is sanitized as a CSS class name.
+* Security fix: patched Stored XSS in the Progress Bar shortcode when "Display value" is enabled — the value was written into the page as HTML instead of text.
+* Security fix: patched Stored XSS in the Tabs shortcode 'nav' and 'type' attributes. Both are now sanitized as CSS class names.
+* All four issues required contributor-level access or above. Rendering of existing content is unchanged.
+* Security hardening: the author name in post meta and the admin-only warning notices are now filtered before output, so an error message returned by a remote API can no longer inject markup into an administrator's screen.
+* Security hardening: request values on the settings, Connect, Fonts, Custom Fonts, Post Format, Post Views, Featured Categories and Share Buttons admin screens are now consistently unslashed and sanitized. No change to any saved value.
 
 = 3.1.0 =
 * Improved PHP 8.1–8.3 compatibility: prevented a fatal error that could occur when a third-party plugin registers an invalid callback on a WordPress user-query hook (e.g. pre_user_query). The user lookup now fails safe instead of taking down the site.

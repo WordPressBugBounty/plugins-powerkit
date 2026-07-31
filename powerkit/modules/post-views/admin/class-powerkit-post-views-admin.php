@@ -250,7 +250,7 @@ class Powerkit_Post_Views_Admin extends Powerkit_Module_Admin {
 			$result = $request->request( 'https://accounts.google.com/o/oauth2/token', array(
 				'method' => 'POST',
 				'body'   => array(
-					'code'          => sanitize_text_field( isset( $_GET['code'] ) ? $_GET['code'] : null ), // Input var ok; sanitization ok.
+					'code'          => sanitize_text_field( isset( $_GET['code'] ) ? wp_unslash( $_GET['code'] ) : null ), // Input var ok; sanitization ok.
 					'client_id'     => $options['clientid'],
 					'client_secret' => $options['psecret'],
 					'redirect_uri'  => powerkit_get_page_url( $this->slug ),

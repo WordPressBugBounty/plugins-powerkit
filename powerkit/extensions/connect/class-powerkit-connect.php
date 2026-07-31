@@ -80,7 +80,8 @@ if ( class_exists( 'Powerkit_Module' ) ) {
 								<?php
 								$connect_list = array_values( $connect_list );
 
-								$tab = sanitize_title( isset( $_GET['tab'] ) ? $_GET['tab'] : $connect_list[0]['id'] ); // Input var ok; sanitization ok.
+								// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only tab switch, changes nothing.
+								$tab = sanitize_title( isset( $_GET['tab'] ) ? wp_unslash( $_GET['tab'] ) : $connect_list[0]['id'] );
 								?>
 
 								<nav class="nav-tab-wrapper woo-nav-tab-wrapper">
@@ -365,7 +366,7 @@ if ( class_exists( 'Powerkit_Module' ) ) {
 				}
 
 				if ( isset( $_POST['logout_account_type'] ) ) {
-					$this->location_reset_cache( $_POST['logout_account_type'] );
+					$this->location_reset_cache( sanitize_key( wp_unslash( $_POST['logout_account_type'] ) ) );
 				}
 
 				printf( '<div id="message" class="updated fade"><p><strong>%s</strong></p></div>', esc_html__( 'Account disabled successfully.', 'powerkit' ) );

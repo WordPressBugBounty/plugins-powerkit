@@ -223,8 +223,10 @@ if ( ! function_exists( 'powerkit_get_meta_author' ) ) {
 			esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ),
 			/* translators: %s: author name */
 			esc_attr( sprintf( __( 'View all posts by %s', 'powerkit' ), get_the_author() ) ),
-			// Author.
-			get_the_author()
+			// Author. Filtered rather than escaped so that a display name containing
+			// markup keeps rendering as it does today, while scripts and event
+			// handlers are removed even if a caller echoes this return value raw.
+			wp_kses_post( get_the_author() )
 		);
 
 		$output .= '</' . esc_html( $tag ) . '>';

@@ -98,7 +98,7 @@ class Powerkit_Post_Format_UI_Admin extends Powerkit_Module_Admin {
 		}
 
 		if ( isset( $_POST['url'] ) ) { // Input var ok; sanitization ok.
-			$url = $_POST['url']; // Input var ok; sanitization ok.
+			$url = esc_url_raw( wp_unslash( $_POST['url'] ) ); // Input var ok; sanitization ok.
 		}
 
 		if ( ! isset( $url ) ) {
@@ -341,7 +341,7 @@ class Powerkit_Post_Format_UI_Admin extends Powerkit_Module_Admin {
 		}
 
 		// if our nonce isn't there, or we can't verify it, bail.
-		if ( ! isset( $_POST['pk-post-format'] ) || ! wp_verify_nonce( $_POST['pk-post-format'], 'pk-post-format' ) ) { // Input var ok; sanitization ok.
+		if ( ! isset( $_POST['pk-post-format'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['pk-post-format'] ) ), 'pk-post-format' ) ) { // Input var ok; sanitization ok.
 			return;
 		}
 

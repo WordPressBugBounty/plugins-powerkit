@@ -85,7 +85,8 @@ if ( class_exists( 'Powerkit_Module' ) ) {
 									<?php
 									$first_settings = current( $fonts_settings );
 
-									$tab = sanitize_title( isset( $_REQUEST['tab'] ) ? $_REQUEST['tab'] : $first_settings['id'] ); // Input var ok; sanitization ok.
+									// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only tab switch, changes nothing.
+									$tab = sanitize_title( isset( $_REQUEST['tab'] ) ? wp_unslash( $_REQUEST['tab'] ) : $first_settings['id'] );
 									?>
 									<nav class="nav-tab-wrapper">
 										<?php

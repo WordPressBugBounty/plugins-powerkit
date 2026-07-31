@@ -38,8 +38,10 @@ class Powerkit_Post_Views_Public extends Powerkit_Module_Public {
 			return;
 		}
 
-		if ( isset( $_REQUEST['post_id'] ) && $_REQUEST['post_id'] ) { // Input var ok; sanitization ok.
-			$post_id = (int) sanitize_text_field( wp_unslash( $_REQUEST['post_id'] ) ); // Input var ok; sanitization ok.
+		$requested_post_id = isset( $_REQUEST['post_id'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['post_id'] ) ) : ''; // Input var ok; sanitization ok.
+
+		if ( $requested_post_id ) {
+			$post_id = (int) $requested_post_id;
 
 			$result = esc_html( powerkit_get_post_views( $post_id, true, false ) );
 
