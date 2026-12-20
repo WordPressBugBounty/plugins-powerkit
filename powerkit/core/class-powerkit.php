@@ -94,6 +94,13 @@ if ( ! class_exists( 'Powerkit' ) ) {
 			add_action( 'after_setup_theme', array( $this, 'after_setup_theme' ) );
 			add_filter( 'style_loader_tag', array( $this, 'style_loader_tag' ), 10, 2 );
 			add_filter( 'wp_kses_allowed_html', array( $this, 'wp_kses_allowed_html' ), 10, 2 );
+
+			// Block editor settings.
+			if ( version_compare( get_bloginfo( 'version' ), '5.8', '>=' ) ) {
+				add_filter( 'block_editor_settings_all', array( $this, 'block_editor_settings' ) );
+			} else {
+				add_filter( 'block_editor_settings', array( $this, 'block_editor_settings' ) );
+			}
 		}
 
 		/**
@@ -288,6 +295,35 @@ if ( ! class_exists( 'Powerkit' ) ) {
 			} else {
 				add_editor_style( powerkit_style( POWERKIT_URL . 'assets/css/powerkit.css' ) );
 			}
+		}
+
+		/**
+		 * Give the Powerkit editor style a base URL in the block editor.
+		 *
+		 * WordPress passes an editor style added by URL to the block editor
+		 * without a base URL, so the relative font paths in it resolve against
+		 * the admin page and the icon font is requested from the site root
+		 * (/fonts/powerkit-icons.woff), which returns 404. With a base URL the
+		 * editor rewrites them to the plugin's assets/fonts folder.
+		 *
+		 * @param array $settings The block editor settings.
+		 */
+		public function block_editor_settings( $settings ) {
+			if ( empty( $settings['styles'] ) || ! is_array( $settings['styles'] ) ) {
+				return $settings;
+			}
+
+			foreach ( $settings['styles'] as $key => $style ) {
+				if ( ! is_array( $style ) || ! empty( $style['baseURL'] ) || empty( $style['css'] ) || ! is_string( $style['css'] ) ) {
+					continue;
+				}
+
+				if ( false !== strpos( $style['css'], '../fonts/powerkit-icons.' ) ) {
+					$settings['styles'][ $key ]['baseURL'] = POWERKIT_URL . 'assets/css/powerkit.css';
+				}
+			}
+
+			return $settings;
 		}
 
 		/**

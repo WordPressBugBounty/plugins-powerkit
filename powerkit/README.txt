@@ -1,9 +1,9 @@
 === Powerkit – Supercharge your WordPress Site ===
 Tags: share buttons, social links, slider, gallery, lazyload
 Requires at least: 4.0
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 5.4
-Stable tag: 3.1.1
+Stable tag: 3.1.2
 Contributors: codesupplyco
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -82,6 +82,10 @@ Sure! Powerkit is developer-friendly. There're numerous hooks and filters, so ex
 4. Custom Fonts.
 
 == Changelog ==
+
+= 3.1.2 =
+* Fixed the block editor requesting the Powerkit icon font from the site root, which logged 404 errors in the browser console. The editor now loads the icons from the plugin folder.
+* Tested up to WordPress 7.2.
 
 = 3.1.1 =
 * Security fix: patched Stored XSS in the Separator shortcode 'style' attribute (CVE-2026-15644). The value is now validated against the list of CSS border styles.
