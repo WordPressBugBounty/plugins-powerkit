@@ -44,7 +44,6 @@ if ( class_exists( 'Powerkit_Module' ) ) {
 			add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_scripts' ) );
 			add_action( 'customize_controls_enqueue_scripts', array( $this, 'enqueue_scripts' ) );
 			add_action( 'wp_ajax_powerkit_reset_cache', array( $this, 'ajax_reset_cache' ) );
-			add_action( 'wp_ajax_nopriv_powerkit_reset_cache', array( $this, 'ajax_reset_cache' ) );
 		}
 
 		/**
@@ -418,11 +417,13 @@ if ( class_exists( 'Powerkit_Module' ) ) {
 		 * Ajax Reset cache
 		 */
 		public function ajax_reset_cache() {
-			powerkit_uuid_hash();
+			// Only administrators, and only with the nonce the admin script sends.
+			if ( ! current_user_can( 'manage_options' ) ) {
+				wp_die( '', '', array( 'response' => 403 ) );
+			}
 
-			// Check wpnonce.
-			if ( ! isset( $_REQUEST['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_REQUEST['_wpnonce'] ) ) ) ) { // Input var ok; sanitization ok.
-				return;
+			if ( ! isset( $_REQUEST['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_REQUEST['_wpnonce'] ) ), 'powerkit_reset_cache' ) ) { // Input var ok; sanitization ok.
+				wp_die( '', '', array( 'response' => 403 ) );
 			}
 
 			$list = apply_filters( 'powerkit_ajax_reset_cache', array() );
@@ -475,9 +476,12 @@ if ( class_exists( 'Powerkit_Module' ) ) {
 			if ( $list ) {
 				global $wpdb;
 
+				// The last good counts (`_backup_…`) are kept: a counter shows them when no new count comes.
+				$backup = $wpdb->esc_like( '_backup_' ) . '%';
+
 				foreach ( $list as $option_name ) {
 					$like = '%' . $wpdb->esc_like( $option_name ) . '%';
-					$wpdb->query( $wpdb->prepare( "DELETE FROM $wpdb->options WHERE option_name LIKE %s", $like ) ); // db call ok; no-cache ok.
+					$wpdb->query( $wpdb->prepare( "DELETE FROM $wpdb->options WHERE option_name LIKE %s AND option_name NOT LIKE %s", $like, $backup ) ); // db call ok; no-cache ok.
 					$wpdb->query( $wpdb->prepare( "DELETE FROM $wpdb->postmeta WHERE meta_key LIKE %s", $like ) ); // db call ok; no-cache ok.
 				}
 
@@ -503,6 +507,7 @@ if ( class_exists( 'Powerkit_Module' ) ) {
 					'pk_connect',
 					array(
 						'ajax_url' => admin_url( 'admin-ajax.php' ),
+						'nonce'    => wp_create_nonce( 'powerkit_reset_cache' ),
 					)
 				);
 			}

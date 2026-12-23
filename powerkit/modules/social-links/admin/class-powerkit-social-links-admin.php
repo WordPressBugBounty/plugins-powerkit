@@ -304,7 +304,15 @@ class Powerkit_Social_Links_Admin extends Powerkit_Module_Admin {
 				if ( isset( $item['fields'] ) && $item['fields'] ) {
 					foreach ( $item['fields'] as $field_key => $field_caption ) {
 						if ( isset( $_POST[ $field_key ] ) ) { // Input var ok.
-							update_option( $field_key, sanitize_text_field( wp_unslash( $_POST[ $field_key ] ) ) ); // Input var ok.
+							$value = sanitize_text_field( wp_unslash( $_POST[ $field_key ] ) ); // Input var ok.
+
+							// Another account: its last saved number no longer belongs to this link.
+							if ( '_override' !== substr( $field_key, -9 ) && (string) get_option( $field_key ) !== $value ) {
+								delete_option( '_backup_powerkit_social_links_counter_' . $id );
+								delete_option( '_backup_counter_powerkit_social_links_counter_' . $id );
+							}
+
+							update_option( $field_key, $value );
 						}
 					}
 				}

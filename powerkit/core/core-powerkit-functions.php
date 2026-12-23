@@ -126,34 +126,28 @@ function powerkit_get_module_meta( $slug, $field = false ) {
 function powerkit_connect( $name ) {
 
 	$default = array(
-		'instagram_app_url'              => 'https://api.codesupply.co/instagram-connect.php',
 		'instagram_app_id'               => 'MjU5MzMzMzEwNDI0NzQxOA==',
 		'instagram_app_fb_client_id'     => 'MzA1NDQ5ODgzNjk4NjQ5',
-		'instagram_app_fb_url'           => 'https://api.codesupply.co/facebook-connect.php?business=true',
 		'instagram_app_type'             => '',
 		'instagram_app_access_token'     => '',
 		'instagram_app_user_id'          => '',
 		'instagram_app_username'         => '',
 		'facebook_app_id'                => 'MzA1NDQ5ODgzNjk4NjQ5',
-		'facebook_app_url'               => 'https://api.codesupply.co/facebook-connect.php',
 		'facebook_app_access_token'      => '',
 		'facebook_app_accounts'          => '',
-		'facebook_share_access_token'    => 'MTc5NjYwNzk4Nzc0Mjk2JTdDZmV3YV9LRU9TMHBlbHNwUE9md19qcWxqcVRr',
-		'twitter_app_url'                => 'https://api.codesupply.co/twitter-connect.php',
 		'twitter_app_consumer_key'       => '',
 		'twitter_app_consumer_secret'    => '',
 		'twitter_app_oauth_token'        => '',
 		'twitter_app_oauth_token_secret' => '',
 		'twitter_app_user_id'            => '',
 		'twitter_app_screen_name'        => '',
-		'youtube_key'                    => 'QUl6YVN5QUxlUkNTMkVoWThnY0xndlRiTlU3a3g4cXdsVDNLdU9N',
-		'telegram_token'                 => 'NTM1NTAwMjM4OkFBR3dUVDBOMDhoeHFPamxHYVhDVDFGa01mb2c2blRnQ2ZR',
+		'youtube_key'                    => '',
+		'telegram_token'                 => '',
 		'soundcloud_client_id'           => 'OTcyMjBmYjM0YWQwMzRiNWQ0YjU5Yjk2N2ZkMTcxN2U=',
 		'dribbble_token'                 => '',
-		'vimeo_token'                    => 'ODhiMDU4NjA4YWViMmU2MjdiYjc4MmY2MzNkNjVjNjQ=',
+		'vimeo_token'                    => '',
 		'behance_client_id'              => 'R0QxcmhQcUpvaWdaN0xqcFFEVEltMkZjOGdPemkxajQ=',
-		'twitch_client_id'               => 'dmk0MDZ5OWhhNDV5MmRzcmtzcDZvMTd1bWt5NTR3',
-		'vk_token'                       => 'ZWRkNjQ1ZGU3ZDQ1OTQwZjllMTMyYTMyNmIxM2MxNWJjNWYxMWNhMzRkY2MzYTc1MGE2MmQxOTI4YjY5MjExZThmNTU0Nzc5ZWU3OTNmMTk2YTJiNw==',
+		'vk_token'                       => '',
 	);
 
 	$name = str_replace( 'powerkit_connect_', '', $name );

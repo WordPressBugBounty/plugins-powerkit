@@ -570,8 +570,8 @@ function powerkit_social_links_restapi( $request ) {
 		$labels = false;
 	}
 
-	// Cache Results.
-	if ( isset( $request['cache'] ) ) {
+	// Cache Results: only an administrator may ask for fresh counts; visitors always get the cached ones.
+	if ( isset( $request['cache'] ) && current_user_can( 'manage_options' ) ) {
 		$cache = (bool) $request['cache'];
 	} else {
 		$cache = true;
@@ -591,6 +591,11 @@ function powerkit_social_links_restapi( $request ) {
 		if ( in_array( $link_id, $social_social_links, true ) ) {
 
 			$result = powerkit_social_links_get_count( $link_id, $cache, true ); // Count User.
+
+			// The provider's answer and error text are for the site's editors only.
+			if ( ! current_user_can( 'edit_others_posts' ) ) {
+				unset( $result['error'], $result['data'] );
+			}
 
 			$class  = ( ! isset( $result['count'] ) || ! $result['count'] ) ? ' pk-social-links-no-count' : '';
 			$class .= ( isset( $result['error'] ) ) ? ' pk-social-links-error' : '';

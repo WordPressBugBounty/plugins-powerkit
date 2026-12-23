@@ -3,7 +3,7 @@ Tags: share buttons, social links, slider, gallery, lazyload
 Requires at least: 4.0
 Tested up to: 7.2
 Requires PHP: 5.4
-Stable tag: 3.1.2
+Stable tag: 3.2.0
 Contributors: codesupplyco
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -82,6 +82,14 @@ Sure! Powerkit is developer-friendly. There're numerous hooks and filters, so ex
 4. Custom Fonts.
 
 == Changelog ==
+
+= 3.2.0 =
+* Follower counters for YouTube, Telegram, Vimeo and VK now use your site's own keys, entered on the new Powerkit > Connect > Counters tab. Powerkit no longer ships keys of its own.
+* Without a key a counter keeps the last number it showed, or stays hidden if it never had one; changing the account of a network drops its saved number. Visitors never see an error; you can also set a number by hand under Social Links > Manual Count Override.
+* Security fix: the subscription form accepts only list IDs made of letters, digits, hyphens and underscores, so a visitor can no longer redirect the request your site sends to Mailchimp, Kit or MailerLite.
+* Security fix: only administrators can clear the counters' cache, and the Reset Cache button now sends a security token. Clearing the cache keeps the last saved counts.
+* Security hardening: visitors can no longer force fresh counter requests through the counts API; counter requests now time out after 10 seconds and verify SSL certificates.
+* Removed unused connection addresses and tokens.
 
 = 3.1.2 =
 * Fixed the block editor requesting the Powerkit icon font from the site root, which logged 404 errors in the browser console. The editor now loads the icons from the plugin folder.

@@ -109,7 +109,8 @@ class Powerkit_Opt_In_Forms_Public extends Powerkit_Module_Public {
 			$email = sanitize_email( wp_unslash( $_REQUEST['EMAIL'] ) ); // Input var ok.
 		}
 
-		if ( ! isset( $list_id ) || ! $list_id ) {
+		// A list ID is a single path segment of the service's API: letters, digits, - and _ only.
+		if ( ! isset( $list_id ) || ! $list_id || ! preg_match( '/^[A-Za-z0-9_-]+$/', $list_id ) ) {
 			wp_send_json_error( esc_html__( 'Something is wrong with your list ID.', 'powerkit' ) );
 		}
 

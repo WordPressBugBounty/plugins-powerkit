@@ -92,9 +92,8 @@ class Powerkit_Links_Social_Counter {
 
 			// Request_params.
 			$request_params = array(
-				'timeout'     => 120,
+				'timeout'     => 10,
 				'redirection' => 10,
-				'sslverify'   => false,
 				'user-agent'  => $this->get_random_user_agent(),
 				'headers'     => array(
 					'Accept-language' => 'en',
@@ -1067,10 +1066,11 @@ function powerkit_social_links_get_count( $network = '', $cache = true, $array_f
 		return $result;
 	} else {
 
-		if ( isset( $result['error'] ) ) {
+		// The provider's error is for the site's editors; visitors see the number (0 when there is none).
+		if ( isset( $result['error'] ) && current_user_can( 'edit_others_posts' ) ) {
 			$output = $counter->error_format( $result['error'] );
 		} else {
-			$output = $counter->count_format( $result['count'] );
+			$output = $counter->count_format( isset( $result['count'] ) ? $result['count'] : 0 );
 		}
 
 		return $output;

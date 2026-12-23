@@ -150,6 +150,7 @@
 				url: window.pk_connect.ajax_url + '?action=powerkit_reset_cache',
 				data: {
 					page: $( $this ).attr( 'href' ).split( 'page=' ).pop().split( '&' ).shift(),
+					_wpnonce: window.pk_connect.nonce,
 				},
 				beforeSend: function() {
 					$( $this ).siblings( '.spinner, .status' ).remove();
